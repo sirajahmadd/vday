@@ -1,0 +1,149 @@
+:root {
+    --bg-color: #fff9fb;
+    --accent-color: #ff4d6d;
+    --text-color: #590d22;
+    --polaroid-bg: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+    padding: 20px;
+}
+
+header {
+    margin-top: 30px;
+    margin-bottom: 20px;
+    text-align: center;
+    z-index: 100;
+}
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    color: var(--accent-color);
+    text-shadow: 2px 2px 10px rgba(255, 77, 109, 0.2);
+    margin-bottom: 10px;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.photo-stack-container {
+    position: relative;
+    width: 320px;
+    height: 400px;
+    cursor: pointer;
+    perspective: 1000px;
+}
+
+/* Dynamic rotations handled by JS */
+.polaroid {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: var(--polaroid-bg);
+    padding: 15px 15px 60px 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border: 1px solid #ddd;
+    transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: rotate(var(--rotation, 0deg));
+}
+
+.polaroid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 1px solid #f0f0f0;
+}
+
+.polaroid .caption {
+    font-family: 'Dancing Script', cursive;
+    text-align: center;
+    font-size: 1.6rem;
+    margin-top: 15px;
+    color: #444;
+}
+
+/* Hover Animation: Slide the top card out and back */
+.photo-stack-container:hover .polaroid:last-child {
+    transform: translateX(110%) rotate(15deg);
+    opacity: 0.8;
+}
+
+/* Background Decoration */
+.background-hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    background: radial-gradient(circle at 10% 20%, rgba(255, 192, 203, 0.3) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(255, 192, 203, 0.3) 0%, transparent 20%);
+}
+
+/* Audio Controls */
+.audio-controls {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.music-btn {
+    background: linear-gradient(135deg, #ff4d6d, #ff758f);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(255, 77, 109, 0.3);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.music-btn:hover {
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 77, 109, 0.6);
+}
+
+/* Mobile Adjustments */
+@media (max-width: 600px) {
+    .photo-stack-container {
+        width: 250px;
+        height: 320px;
+        margin-top: 20px;
+    }
+
+    .polaroid {
+        padding: 10px 10px 45px 10px;
+    }
+
+    .polaroid .caption {
+        font-size: 1.2rem;
+        margin-top: 10px;
+    }
+}
